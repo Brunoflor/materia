@@ -162,27 +162,28 @@ body.pulling .hero h2 { opacity: 0; transform: translateY(-24px); }
 .sent { display: none; padding: 16px; border-radius: 6px; background: var(--soft-bg); font-size: 14px; line-height: 1.5; }
 .sent.show { display: block; }
 
-/* Photo slider: swipe sideways */
-.slider { gap: 0; }
-.slider .track {
-  display: flex; overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scrollbar-width: none;
-  border-radius: 8px; cursor: grab; touch-action: pan-x pan-y; outline: none;
+/* Intro screen before the quote page */
+.intro {
+  position: fixed; inset: 0; z-index: 100; background: #fff;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  transition: opacity .7s ease;
 }
-.slider .track::-webkit-scrollbar { display: none; }
-.slider .track.dragging { cursor: grabbing; scroll-snap-type: none; }
-.slider .track:focus-visible { box-shadow: 0 0 0 2px var(--blue); }
-.slider .shot { flex: 0 0 100%; scroll-snap-align: start; user-select: none; }
-.dots { display: flex; justify-content: center; gap: 4px; padding-top: 12px; }
-.dots button {
-  width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
-  display: grid; place-items: center;
+.intro p { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.intro span {
+  font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue);
+  animation: introIn .8s cubic-bezier(.22,1,.36,1) .25s both;
 }
-.dots button::after {
-  content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--line);
-  transition: width .3s, background-color .3s;
+.intro strong {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 8vw, 5.5rem); line-height: 1.05; color: var(--ink);
+  animation: introIn 1s cubic-bezier(.22,1,.36,1) .45s both;
 }
-.dots button.on::after { width: 18px; background: var(--blue); }
+.intro.out { opacity: 0; pointer-events: none; }
+@keyframes introIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+body.has-intro { overflow: hidden; }
+body.has-intro .arrive { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .intro span, .intro strong { animation: none; }
+}
 
 /* Personal quote */
 .quote-card { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; }
@@ -211,7 +212,7 @@ body.pulling .hero h2 { opacity: 0; transform: translateY(-24px); }
   .site-footer { flex-direction: row; align-items: center; justify-content: space-between; padding: 40px 80px; }
   .product { flex-direction: row; gap: 80px; padding: 64px 80px 96px; }
   .gallery .shot { height: 80vh; }
-  .info { align-self: flex-start; width: 420px; flex-shrink: 0; }
+  .info { position: sticky; top: 112px; align-self: flex-start; width: 420px; flex-shrink: 0; }
   .head h1 { font-size: 56px; }
   .text-page { padding: 64px 80px 96px; }
 }
