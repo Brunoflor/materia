@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body class="home">
   <header class="site-header">
@@ -21,6 +21,10 @@
       <div class="pic"><img id="pen" src="img/pen.png" alt="Pen Lamp" width="1857" height="847"></div>
     </a>
   </main>
+
+  <div class="intro" id="intro" hidden aria-live="polite">
+    <p><span>Preventivo per</span><strong><span class="w">Emanuele</span><span class="w">De Crescenzo</span></strong></p>
+  </div>
 
   <script>
     const hero = document.getElementById("hero");
@@ -88,29 +92,43 @@
       zing.stop(t0 + 1.05);
     }
 
+    const intro = document.getElementById("intro");
+    const voice = new Audio("audio/nome.m4a");
+    voice.preload = "auto";
+
     hero.addEventListener("click", (e) => {
       if (going || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      try { reelSound(); } catch (_) {}
-      if (still) return;
       e.preventDefault();
       going = true;
+      // the recording starts with a short silence, so the name is spoken
+      // just as the white screen appears
+      try { voice.currentTime = 0; voice.play().catch(() => {}); } catch (_) {}
+      try { reelSound(); } catch (_) {}
       document.body.classList.add("pulling");
-      const anim = pen.animate(
-        [
-          { transform: "translateY(0)", offset: 0, easing: "cubic-bezier(0.33, 1, 0.68, 1)" },
-          { transform: "translateY(4%)", offset: 0.2, easing: "cubic-bezier(0.55, 0, 0.8, 0.2)" },
-          { transform: "translateY(-120vh)", offset: 1 }
-        ],
-        { duration: 1000, fill: "forwards" }
-      );
-      anim.onfinish = () => { window.location.href = hero.href; };
+      if (!still) {
+        pen.animate(
+          [
+            { transform: "translateY(0)", offset: 0, easing: "cubic-bezier(0.33, 1, 0.68, 1)" },
+            { transform: "translateY(4%)", offset: 0.2, easing: "cubic-bezier(0.55, 0, 0.8, 0.2)" },
+            { transform: "translateY(-120vh)", offset: 1 }
+          ],
+          { duration: 1000, fill: "forwards" }
+        );
+      }
+      setTimeout(() => { intro.hidden = false; }, still ? 300 : 900);
+      setTimeout(() => {
+        try { sessionStorage.setItem("materia-intro", "1"); } catch (_) {}
+        window.location.href = hero.href;
+      }, 3500);
     });
     // coming back with the browser's back button: put the pen back
     window.addEventListener("pageshow", (e) => {
       if (e.persisted) {
         going = false;
+        intro.hidden = true;
         document.body.classList.remove("pulling");
         pen.getAnimations().forEach((a) => a.cancel());
+        voice.pause();
       }
     });
   </script>

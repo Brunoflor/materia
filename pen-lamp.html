@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body class="has-intro">
   <div class="intro" id="intro" aria-live="polite">
@@ -86,8 +86,12 @@
     window.addEventListener("load", place);
     place();
 
-    // White intro screen with the name, then the product page appears
+    // White intro screen with the name, then the product page appears.
+    // Coming from the home, the name was already shown (and spoken) there.
     const intro = document.getElementById("intro");
+    let seen = false;
+    try { seen = sessionStorage.getItem("materia-intro") === "1"; sessionStorage.removeItem("materia-intro"); } catch (_) {}
+    if (seen) { intro.remove(); document.body.classList.remove("has-intro"); }
     const quick = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setTimeout(() => {
       intro.classList.add("out");

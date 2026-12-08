@@ -180,6 +180,7 @@ body.pulling .hero h2 { opacity: 0; transform: translateY(-24px); }
   animation: introIn 1s cubic-bezier(.22,1,.36,1) .45s both;
 }
 .intro strong .w { all: unset; display: block; }
+.intro[hidden] { display: none; }
 .intro.out { opacity: 0; pointer-events: none; }
 @keyframes introIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 body.has-intro { overflow: hidden; }
