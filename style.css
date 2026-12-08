@@ -31,7 +31,9 @@ main { flex: 1; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 24px; background: #fff; border-bottom: 1px solid var(--line);
 }
-.logo { font-family: var(--serif); font-size: 28px; line-height: 1; }
+.logo { display: inline-flex; align-items: baseline; font-family: var(--serif); font-size: 28px; line-height: 1; color: var(--ink); }
+.logo-m { height: .8em; width: auto; display: block; align-self: baseline; margin-right: .03em; transform: translateY(.04em); }
+.logo span { font-family: var(--serif); }
 .nav-link { font-size: 14px; color: var(--muted); transition: color .3s; }
 .nav-link:hover { color: var(--ink); }
 
