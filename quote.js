@@ -1,6 +1,6 @@
 // Indirizzo a cui arrivano le richieste di preventivo.
 const QUOTE_EMAIL = "preventivi@example.com";
-const UNIT_PRICE = 149;
+const UNIT_PRICE = 60;
 
 const form = document.getElementById("preventivo");
 const qty = document.getElementById("quantita");
