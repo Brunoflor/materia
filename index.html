@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body class="home">
   <header class="site-header">
-    <a class="logo" href="./" aria-label="Materia"><svg class="logo-m" viewBox="0 0 132 64" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#0a3fd6"/></linearGradient></defs><path fill="url(#mg)" d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58 L 116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62 Z"/></svg><span>ateria</span></a>
+    <a class="logo" href="./" aria-label="Materia"><svg class="logo-m" viewBox="-2 -2 136 72" aria-hidden="true"><defs><linearGradient id="mBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8dff"/><stop offset=".45" stop-color="#1f5cff"/><stop offset="1" stop-color="#0631b0"/></linearGradient><linearGradient id="mSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#001a66" stop-opacity=".35"/></linearGradient><clipPath id="mClip"><path d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58 L 116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62 Z"/></clipPath><filter id="mShadow" x="-10%" y="-10%" width="125%" height="140%"><feDropShadow dx="1.2" dy="3" stdDeviation="1.8" flood-color="#0a1f5c" flood-opacity=".35"/></filter></defs><g filter="url(#mShadow)"><path fill="url(#mBody)" d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58 L 116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62 Z"/><g clip-path="url(#mClip)"><path fill="url(#mSide)" d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58 L 116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62 Z"/><path d="M116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62" fill="none" stroke="#021d73" stroke-opacity=".45" stroke-width="7" transform="translate(0 -1)"/><path d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" transform="translate(0 2.2)"/></g></g></svg><span>ateria</span></a>
   </header>
 
   <main>
@@ -27,8 +27,71 @@
     const pen = document.getElementById("pen");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let going = false;
+
+    // Sound of a fishing line being reeled in: reel ratchet clicks + line whoosh
+    function reelSound() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const t0 = ctx.currentTime + 0.02;
+      const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const data = noise.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const master = ctx.createGain();
+      master.gain.value = 0.9;
+      master.connect(ctx.destination);
+
+      // ratchet: short clicks, slow at first then faster as the line is pulled
+      const click = ctx.createBiquadFilter();
+      click.type = "bandpass"; click.frequency.value = 3200; click.Q.value = 6;
+      click.connect(master);
+      let t = t0 + 0.12, gap = 0.05;
+      while (t < t0 + 0.95) {
+        const src = ctx.createBufferSource();
+        src.buffer = noise;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.9, t + 0.002);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.018);
+        src.connect(g).connect(click);
+        src.start(t, Math.random() * 0.5, 0.03);
+        t += gap;
+        gap = Math.max(0.016, gap * 0.9);
+      }
+
+      // line whoosh: filtered noise sweeping up while the pen flies away
+      const whoosh = ctx.createBufferSource();
+      whoosh.buffer = noise; whoosh.loop = true;
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass"; bp.Q.value = 1.4;
+      bp.frequency.setValueAtTime(500, t0 + 0.15);
+      bp.frequency.exponentialRampToValueAtTime(2600, t0 + 0.95);
+      const wg = ctx.createGain();
+      wg.gain.setValueAtTime(0.0001, t0 + 0.15);
+      wg.gain.exponentialRampToValueAtTime(0.35, t0 + 0.75);
+      wg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.1);
+      whoosh.connect(bp).connect(wg).connect(master);
+      whoosh.start(t0 + 0.15);
+      whoosh.stop(t0 + 1.15);
+
+      // thin "zing" of the taut line
+      const zing = ctx.createOscillator();
+      zing.type = "triangle";
+      zing.frequency.setValueAtTime(900, t0 + 0.2);
+      zing.frequency.exponentialRampToValueAtTime(2400, t0 + 0.9);
+      const zg = ctx.createGain();
+      zg.gain.setValueAtTime(0.0001, t0 + 0.2);
+      zg.gain.exponentialRampToValueAtTime(0.05, t0 + 0.6);
+      zg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.0);
+      zing.connect(zg).connect(master);
+      zing.start(t0 + 0.2);
+      zing.stop(t0 + 1.05);
+    }
+
     hero.addEventListener("click", (e) => {
-      if (still || going || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (going || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      try { reelSound(); } catch (_) {}
+      if (still) return;
       e.preventDefault();
       going = true;
       document.body.classList.add("pulling");
