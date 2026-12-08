@@ -174,9 +174,12 @@ body.pulling .hero h2 { opacity: 0; transform: translateY(-24px); }
   animation: introIn .8s cubic-bezier(.22,1,.36,1) .25s both;
 }
 .intro strong {
-  font-family: var(--serif); font-weight: 400; font-size: clamp(2.75rem, 8vw, 5.5rem); line-height: 1.1; color: var(--ink);
+  display: flex; flex-direction: column; align-items: center;
+  font-family: var(--sans); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(2.5rem, 11vw, 8rem); line-height: .85; letter-spacing: -0.025em; color: var(--ghost);
   animation: introIn 1s cubic-bezier(.22,1,.36,1) .45s both;
 }
+.intro strong .w { all: unset; display: block; }
 .intro.out { opacity: 0; pointer-events: none; }
 @keyframes introIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 body.has-intro { overflow: hidden; }
