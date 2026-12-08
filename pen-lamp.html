@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="site-header">
@@ -18,10 +18,17 @@
 
   <main>
     <div class="product">
-      <div class="gallery arrive">
-        <div class="shot"><img src="img/vista-1.jpg" alt="Pen Lamp — vista 1"></div>
-        <div class="shot"><img src="img/vista-2.webp" alt="Pen Lamp — vista 2" loading="lazy"></div>
-        <div class="shot"><img src="img/vista-3.png" alt="Pen Lamp — vista 3" loading="lazy"></div>
+      <div class="gallery slider arrive" aria-label="Foto della Pen Lamp">
+        <div class="track" id="track" tabindex="0">
+          <div class="shot"><img src="img/vista-1.jpg" alt="Pen Lamp — vista 1" draggable="false"></div>
+          <div class="shot"><img src="img/vista-2.webp" alt="Pen Lamp — vista 2" draggable="false"></div>
+          <div class="shot"><img src="img/vista-3.png" alt="Pen Lamp — vista 3" draggable="false"></div>
+        </div>
+        <div class="dots">
+          <button type="button" class="on" aria-label="Foto 1"></button>
+          <button type="button" aria-label="Foto 2"></button>
+          <button type="button" aria-label="Foto 3"></button>
+        </div>
       </div>
 
       <div class="info arrive late">
@@ -73,16 +80,48 @@
   </footer>
 
   <script>
-    // Keep the details column in view while the photos scroll; if it is taller
-    // than the window, it sticks by its bottom edge so nothing is cut off.
-    const info = document.querySelector(".info");
-    function place() {
-      const top = Math.min(112, window.innerHeight - info.offsetHeight - 24);
-      info.style.top = top + "px";
+    // Photos slide sideways: finger swipe, trackpad, mouse drag or arrow keys.
+    const track = document.getElementById("track");
+    const dots = [...document.querySelectorAll(".dots button")];
+    const count = track.children.length;
+    let current = 0;
+    const width = () => track.clientWidth;
+    function go(i, smooth = true) {
+      current = Math.max(0, Math.min(count - 1, i));
+      track.scrollTo({ left: current * width(), behavior: smooth ? "smooth" : "auto" });
     }
-    window.addEventListener("resize", place);
-    window.addEventListener("load", place);
-    place();
+    track.addEventListener("scroll", () => {
+      current = Math.round(track.scrollLeft / width());
+      dots.forEach((d, k) => d.classList.toggle("on", k === current));
+    }, { passive: true });
+    dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+    });
+    // drag with the mouse on a computer
+    let startX = null, startLeft = 0;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      startX = e.clientX; startLeft = track.scrollLeft;
+      track.classList.add("dragging");
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener("pointermove", (e) => {
+      if (startX === null) return;
+      track.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    const endDrag = (e) => {
+      if (startX === null) return;
+      const moved = e.clientX - startX;
+      startX = null;
+      track.classList.remove("dragging");
+      const base = Math.round(startLeft / width());
+      go(Math.abs(moved) > 40 ? base + (moved < 0 ? 1 : -1) : base);
+    };
+    track.addEventListener("pointerup", endDrag);
+    track.addEventListener("pointercancel", endDrag);
+    window.addEventListener("resize", () => go(current, false));
   </script>
 </body>
 </html>
