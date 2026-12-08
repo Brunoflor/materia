@@ -4,28 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Materia</title>
-  <meta name="description" content="Materia — Pen Lamp, illuminazione scultorea. Richiedi un preventivo.">
+  <meta name="description" content="Materia — Pen Lamp, illuminazione scultorea.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
   <header class="site-header">
     <a class="logo" href="./">Materia</a>
-    <nav><a class="nav-link" href="pen-lamp.html#preventivo">Preventivo</a></nav>
   </header>
 
   <main>
-    <a class="hero" href="pen-lamp.html" aria-label="Pen Lamp">
+    <a class="hero" id="hero" href="pen-lamp.html" aria-label="Pen Lamp">
       <h2><span>PEN</span><span>LAMP</span></h2>
-      <div class="pic"><img src="img/hero.png" alt="Pen Lamp" width="1857" height="847"></div>
+      <div class="pic"><img id="pen" src="img/pen.png" alt="Pen Lamp" width="1857" height="847"></div>
     </a>
   </main>
 
-  <footer class="site-footer">
-    <p>© <span class="year">2026</span> Materia. Tutti i diritti riservati.</p>
-    <nav><a href="privacy.html">Privacy</a></nav>
-  </footer>
+  <script>
+    const hero = document.getElementById("hero");
+    const pen = document.getElementById("pen");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let going = false;
+    hero.addEventListener("click", (e) => {
+      if (still || going || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      going = true;
+      document.body.classList.add("pulling");
+      const anim = pen.animate(
+        [
+          { transform: "translateY(0)", offset: 0, easing: "cubic-bezier(0.33, 1, 0.68, 1)" },
+          { transform: "translateY(4%)", offset: 0.2, easing: "cubic-bezier(0.55, 0, 0.8, 0.2)" },
+          { transform: "translateY(-120vh)", offset: 1 }
+        ],
+        { duration: 1000, fill: "forwards" }
+      );
+      anim.onfinish = () => { window.location.href = hero.href; };
+    });
+    // coming back with the browser's back button: put the pen back
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) {
+        going = false;
+        document.body.classList.remove("pulling");
+        pen.getAnimations().forEach((a) => a.cancel());
+      }
+    });
+  </script>
 </body>
 </html>

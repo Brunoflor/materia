@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pen Lamp — Materia</title>
-  <meta name="description" content="Pen Lamp di Materia: richiedi un preventivo.">
+  <title>Preventivo Pen Lamp — Materia</title>
+  <meta name="description" content="Preventivo Pen Lamp di Materia.">
+  <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
@@ -13,34 +14,32 @@
 <body>
   <header class="site-header">
     <a class="logo" href="./">Materia</a>
-    <nav><a class="nav-link" href="#preventivo">Preventivo</a></nav>
   </header>
 
   <main>
     <div class="product">
-      <div class="gallery">
+      <div class="gallery arrive">
         <div class="shot"><img src="img/vista-1.jpg" alt="Pen Lamp — vista 1"></div>
         <div class="shot"><img src="img/vista-2.webp" alt="Pen Lamp — vista 2" loading="lazy"></div>
         <div class="shot"><img src="img/vista-3.png" alt="Pen Lamp — vista 3" loading="lazy"></div>
       </div>
 
-      <div class="info">
+      <div class="info arrive late">
         <a class="back" href="./">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-          Torna alla home
+          Torna alla Pen Lamp
         </a>
 
         <div class="head">
           <p class="eyebrow">Illuminazione scultorea</p>
           <h1>Pen Lamp</h1>
-          <p class="price">da 60&nbsp;€ <small>/ pezzo</small></p>
+          <p class="price">60&nbsp;€</p>
         </div>
 
         <div class="rule"></div>
 
         <div class="desc">
           <p>Una reinterpretazione monumentale dello strumento di scrittura quotidiano. La Pen Lamp custodisce una luce tubolare soft all’interno di un cilindro traslucido, chiuso dal classico tappo blu — l’utilità elevata a scultura luminosa.</p>
-          <div class="badge"><span class="dot"></span><p>Realizzata su richiesta — preventivo gratuito entro 48 ore</p></div>
         </div>
 
         <div class="specs">
@@ -53,52 +52,17 @@
           </dl>
         </div>
 
-        <form class="quote" id="preventivo" novalidate>
-          <p class="label">Richiedi un preventivo</p>
-
-          <div class="field">
-            <label for="nome">Nome e cognome</label>
-            <input id="nome" name="nome" autocomplete="name" required>
+        <section class="quote-card" aria-label="Preventivo">
+          <p class="label">Preventivo</p>
+          <div class="for">
+            <span>Per</span>
+            <strong>Emanuele De Crescenzo</strong>
           </div>
-          <div class="pair">
-            <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <div class="field">
-              <label for="telefono">Telefono</label>
-              <input id="telefono" name="telefono" type="tel" autocomplete="tel">
-            </div>
+          <div class="lines">
+            <div class="row"><span>Pen Lamp × 1</span><span>60&nbsp;€</span></div>
           </div>
-          <div class="pair">
-            <div class="field">
-              <label for="quantita">Quantità</label>
-              <input id="quantita" name="quantita" type="number" min="1" max="500" value="1" required>
-            </div>
-            <div class="field">
-              <label for="tappo">Colore tappo</label>
-              <select id="tappo" name="tappo">
-                <option>Blu</option>
-                <option>Rosso</option>
-                <option>Nero</option>
-                <option>Verde</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="note">Note (misure, uso, consegna)</label>
-            <textarea id="note" name="note"></textarea>
-          </div>
-
-          <div class="estimate"><span>Stima indicativa</span><strong id="stima">60 €</strong></div>
-
-          <button class="cta" type="submit">Richiedi preventivo</button>
-          <p class="sent" id="sent" role="status"></p>
-          <p class="note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
-            Nessun impegno: il prezzo finale arriva con il preventivo
-          </p>
-        </form>
+          <div class="total"><span>Totale</span><strong>60&nbsp;€</strong></div>
+        </section>
       </div>
     </div>
   </main>
@@ -107,7 +71,5 @@
     <p>© 2026 Materia. Tutti i diritti riservati.</p>
     <nav><a href="privacy.html">Privacy</a></nav>
   </footer>
-
-  <script src="quote.js"></script>
 </body>
 </html>
