@@ -2,8 +2,14 @@
 
 Sito statico di Materia.
 
-- `/` home con la Pen Lamp, `/pen-lamp/` scheda del prodotto: nessun cliente e nessun prezzo.
+- `/` collezione: Balloon Dog, Pen Lamp, Coming Soon.
+- `/balloon-dog/` e `/pen-lamp/` schede dei prodotti, `/carrello/` carrello, `termini.html` e `privacy.html`.
 - `/preventivi/nome-cliente/` un preventivo per cliente, ognuno con il suo link.
+
+## Prezzi e carrello
+
+Il prezzo di un prodotto sta in due punti: la sua pagina e `PRODUCTS` in `js/carrello.js`. I preventivi hanno il loro prezzo a parte.
+Il carrello resta nel browser del visitatore. "Conferma prenotazione" non invia ancora nulla: va collegato a un servizio di ordini o pagamento.
 
 ## Nuovo preventivo
 

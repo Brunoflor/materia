@@ -8,11 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=14">
+  <link rel="stylesheet" href="../style.css?v=15">
 </head>
 <body>
   <header class="site-header">
     <a class="logo" href="../" aria-label="Materia"><svg class="logo-m" viewBox="-2 -2 136 72" aria-hidden="true"><defs><linearGradient id="mBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8dff"/><stop offset=".45" stop-color="#1f5cff"/><stop offset="1" stop-color="#0631b0"/></linearGradient><linearGradient id="mSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#001a66" stop-opacity=".35"/></linearGradient><clipPath id="mClip"><path d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58 L 116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62 Z"/></clipPath><filter id="mShadow" x="-10%" y="-10%" width="125%" height="140%"><feDropShadow dx="1.2" dy="3" stdDeviation="1.8" flood-color="#0a1f5c" flood-opacity=".35"/></filter></defs><g filter="url(#mShadow)"><path fill="url(#mBody)" d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58 L 116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62 Z"/><g clip-path="url(#mClip)"><path fill="url(#mSide)" d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58 L 116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62 Z"/><path d="M116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62" fill="none" stroke="#021d73" stroke-opacity=".45" stroke-width="7" transform="translate(0 -1)"/><path d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" transform="translate(0 2.2)"/></g></g></svg><span>ateria</span></a>
+    <nav><a class="nav-link" href="../carrello/">Carrello (<span data-cart-count>0</span>)</a></nav>
   </header>
 
   <main>
@@ -24,20 +25,22 @@
       </div>
 
       <div class="info arrive late">
-        <a class="back" href="../">
+        <a class="back" href="../#collezione">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-          Torna alla Pen Lamp
+          Torna alla collezione
         </a>
 
         <div class="head">
           <p class="eyebrow">Illuminazione scultorea</p>
           <h1>Pen Lamp</h1>
+          <p class="price">149&nbsp;€</p>
         </div>
 
         <div class="rule"></div>
 
         <div class="desc">
           <p>Una reinterpretazione monumentale dello strumento di scrittura quotidiano. La Pen Lamp custodisce una luce tubolare soft all’interno di un cilindro traslucido, chiuso dal classico tappo blu — l’utilità elevata a scultura luminosa.</p>
+          <div class="badge"><span class="dot"></span><p>Edizione limitata a 100 pezzi — 12/100</p></div>
         </div>
 
         <div class="specs">
@@ -49,15 +52,21 @@
             <div class="row"><dt>Origine</dt><dd>Materia Studio, Italia</dd></div>
           </dl>
         </div>
+
+        <div class="buy">
+          <button class="cta add" type="button" data-add="pen-lamp"><span class="off">Aggiungi al carrello</span><span class="on" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Aggiunto al carrello</span></button>
+          <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>Consegna white-glove globale assicurata in omaggio</p>
+        </div>
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
     <p>© 2026 Materia. Tutti i diritti riservati.</p>
-    <nav><a href="../privacy.html">Privacy</a></nav>
+    <nav><a href="../privacy.html">Privacy</a><a href="../termini.html">Termini e condizioni</a></nav>
   </footer>
 
+  <script src="../js/carrello.js"></script>
   <script src="../js/scheda.js"></script>
 </body>
 </html>
