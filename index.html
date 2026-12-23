@@ -4,133 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Materia</title>
-  <meta name="description" content="Materia — Pen Lamp, illuminazione scultorea.">
+  <meta name="description" content="Materia — sculture e illuminazione in edizione limitata.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
-<body class="home">
+<body class="vetrina">
   <header class="site-header">
     <a class="logo" href="./" aria-label="Materia"><svg class="logo-m" viewBox="-2 -2 136 72" aria-hidden="true"><defs><linearGradient id="mBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8dff"/><stop offset=".45" stop-color="#1f5cff"/><stop offset="1" stop-color="#0631b0"/></linearGradient><linearGradient id="mSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#001a66" stop-opacity=".35"/></linearGradient><clipPath id="mClip"><path d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58 L 116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62 Z"/></clipPath><filter id="mShadow" x="-10%" y="-10%" width="125%" height="140%"><feDropShadow dx="1.2" dy="3" stdDeviation="1.8" flood-color="#0a1f5c" flood-opacity=".35"/></filter></defs><g filter="url(#mShadow)"><path fill="url(#mBody)" d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58 L 116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62 Z"/><g clip-path="url(#mClip)"><path fill="url(#mSide)" d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58 L 116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62 Z"/><path d="M116 62 C 110 46, 104 30, 98 24 C 94 20, 90 22, 86 30 C 82 38, 78 50, 68 50 C 58 50, 54 38, 50 32 C 47 27, 43 27, 39 32 C 30 42, 18 56, 2 62" fill="none" stroke="#021d73" stroke-opacity=".45" stroke-width="7" transform="translate(0 -1)"/><path d="M2 62 C 14 54, 26 30, 36 20 C 44 12, 52 12, 58 22 C 62 29, 64 36, 68 36 C 72 36, 76 22, 82 12 C 88 2, 98 0, 106 10 C 114 20, 120 40, 128 58" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" transform="translate(0 2.2)"/></g></g></svg><span>ateria</span></a>
+    <nav><a class="nav-link" href="carrello/">Carrello (<span data-cart-count>0</span>)</a></nav>
   </header>
 
-  <main>
-    <a class="hero" id="hero" href="pen-lamp.html" aria-label="Pen Lamp">
+  <main id="collezione">
+    <a class="hero dog" href="balloon-dog/" aria-label="Balloon Dog">
+      <h2><span>BALLOON</span><span class="front">DOG</span></h2>
+      <div class="pic"><picture>
+        <source media="(max-width: 767px) and (orientation: portrait)" srcset="img/balloon-dog-telefono.webp" width="900" height="830">
+        <img src="img/balloon-dog.webp" alt="Balloon Dog" width="1568" height="717">
+      </picture></div>
+    </a>
+    <a class="hero lamp" id="hero" href="pen-lamp/" aria-label="Pen Lamp">
       <h2><span>PEN</span><span>LAMP</span></h2>
       <div class="pic"><img id="pen" src="img/pen.png" alt="Pen Lamp" width="1857" height="847"></div>
     </a>
+    <div class="hero soon">
+      <h2><span>COMING</span><span>SOON</span></h2>
+      <div class="pic"><picture>
+        <source media="(max-width: 767px) and (orientation: portrait)" srcset="img/coming-soon-telefono.webp" width="1020" height="377">
+        <img src="img/coming-soon.webp" alt="Prossimamente" width="1568" height="717" loading="lazy">
+      </picture></div>
+    </div>
   </main>
 
-  <div class="intro" id="intro" hidden aria-live="polite">
-    <p><span>Preventivo per</span><strong><span class="w">Emanuele</span><span class="w">De Crescenzo</span></strong></p>
-  </div>
+  <footer class="site-footer">
+    <p>© 2026 Materia. Tutti i diritti riservati.</p>
+    <nav><a href="privacy.html">Privacy</a><a href="termini.html">Termini e condizioni</a></nav>
+  </footer>
 
-  <script>
-    const hero = document.getElementById("hero");
-    const pen = document.getElementById("pen");
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let going = false;
-
-    // Sound of a fishing line being reeled in: reel ratchet clicks + line whoosh
-    function reelSound() {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      const ctx = new AC();
-      const t0 = ctx.currentTime + 0.02;
-      const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-      const data = noise.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-      const master = ctx.createGain();
-      master.gain.value = 0.9;
-      master.connect(ctx.destination);
-
-      // ratchet: short clicks, slow at first then faster as the line is pulled
-      const click = ctx.createBiquadFilter();
-      click.type = "bandpass"; click.frequency.value = 3200; click.Q.value = 6;
-      click.connect(master);
-      let t = t0 + 0.12, gap = 0.05;
-      while (t < t0 + 0.95) {
-        const src = ctx.createBufferSource();
-        src.buffer = noise;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.9, t + 0.002);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.018);
-        src.connect(g).connect(click);
-        src.start(t, Math.random() * 0.5, 0.03);
-        t += gap;
-        gap = Math.max(0.016, gap * 0.9);
-      }
-
-      // line whoosh: filtered noise sweeping up while the pen flies away
-      const whoosh = ctx.createBufferSource();
-      whoosh.buffer = noise; whoosh.loop = true;
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass"; bp.Q.value = 1.4;
-      bp.frequency.setValueAtTime(500, t0 + 0.15);
-      bp.frequency.exponentialRampToValueAtTime(2600, t0 + 0.95);
-      const wg = ctx.createGain();
-      wg.gain.setValueAtTime(0.0001, t0 + 0.15);
-      wg.gain.exponentialRampToValueAtTime(0.35, t0 + 0.75);
-      wg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.1);
-      whoosh.connect(bp).connect(wg).connect(master);
-      whoosh.start(t0 + 0.15);
-      whoosh.stop(t0 + 1.15);
-
-      // thin "zing" of the taut line
-      const zing = ctx.createOscillator();
-      zing.type = "triangle";
-      zing.frequency.setValueAtTime(900, t0 + 0.2);
-      zing.frequency.exponentialRampToValueAtTime(2400, t0 + 0.9);
-      const zg = ctx.createGain();
-      zg.gain.setValueAtTime(0.0001, t0 + 0.2);
-      zg.gain.exponentialRampToValueAtTime(0.05, t0 + 0.6);
-      zg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.0);
-      zing.connect(zg).connect(master);
-      zing.start(t0 + 0.2);
-      zing.stop(t0 + 1.05);
-    }
-
-    const intro = document.getElementById("intro");
-    const voice = new Audio("audio/nome.m4a?v=3");
-    voice.preload = "auto";
-
-    hero.addEventListener("click", (e) => {
-      if (going || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      going = true;
-      // the recording starts with a short silence, so the name is spoken
-      // just as the white screen appears
-      try { voice.currentTime = 0; voice.play().catch(() => {}); } catch (_) {}
-      try { reelSound(); } catch (_) {}
-      document.body.classList.add("pulling");
-      if (!still) {
-        pen.animate(
-          [
-            { transform: "translateY(0)", offset: 0, easing: "cubic-bezier(0.33, 1, 0.68, 1)" },
-            { transform: "translateY(4%)", offset: 0.2, easing: "cubic-bezier(0.55, 0, 0.8, 0.2)" },
-            { transform: "translateY(-120vh)", offset: 1 }
-          ],
-          { duration: 1000, fill: "forwards" }
-        );
-      }
-      setTimeout(() => { intro.hidden = false; }, still ? 300 : 900);
-      setTimeout(() => {
-        try { sessionStorage.setItem("materia-intro", "1"); } catch (_) {}
-        window.location.href = hero.href;
-      }, 5300);
-    });
-    // coming back with the browser's back button: put the pen back
-    window.addEventListener("pageshow", (e) => {
-      if (e.persisted) {
-        going = false;
-        intro.hidden = true;
-        document.body.classList.remove("pulling");
-        pen.getAnimations().forEach((a) => a.cancel());
-        voice.pause();
-      }
-    });
-  </script>
+  <script src="js/carrello.js"></script>
+  <script src="js/apertura.js"></script>
 </body>
 </html>

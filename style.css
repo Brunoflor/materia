@@ -223,3 +223,142 @@ body.has-intro .arrive { animation-play-state: paused; }
 @media (min-width: 1024px) {
   .info { width: 480px; }
 }
+
+/* Phone: the lamp is as imposing as on the desktop, the page is a single column */
+.hero, .back, .site-footer a { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 767px) {
+  .site-header { padding: 18px 24px; }
+  .back { padding: 10px 0; margin: -10px 0; }
+  .site-footer nav a { padding: 10px 0; margin: -10px 0; }
+
+  .intro strong { font-size: 11vw; }
+
+  .product { gap: 32px; padding: 16px 24px 64px; }
+  .gallery { gap: 32px; }
+  /* each frame follows the lamp, without the empty space around it */
+  .gallery .shot { height: auto; min-height: 0; aspect-ratio: 1; }
+  .gallery .shot:nth-child(2) { aspect-ratio: 8 / 5; }
+  .gallery .shot:nth-child(3) { aspect-ratio: 5 / 4; }
+  .gallery .shot img { object-fit: cover; object-position: bottom; }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  /* the pen fills the screen from side to side (the image has empty margins) */
+  .home main { overflow-x: clip; }
+  .home .hero h2 { font-size: 31vw; }
+  .home .hero .pic img { flex-shrink: 0; position: relative; left: 2vw; width: 130vw; max-width: none; }
+}
+
+/* Phone held sideways: photos and details side by side, in the little height there is */
+@media (orientation: landscape) and (max-height: 500px) {
+  .site-header { padding: 12px 32px; }
+  .home .hero h2 { font-size: min(14vw, 38vh); }
+  .home .hero .pic img { height: 100%; }
+  .product { flex-direction: row; gap: 32px; padding: 24px 32px 48px; }
+  .gallery .shot { height: 75vh; min-height: 0; aspect-ratio: auto; }
+  .gallery .shot:nth-child(n) { aspect-ratio: auto; }
+  .gallery .shot img { object-fit: contain; }
+  .info { position: sticky; align-self: flex-start; width: 52%; flex-shrink: 0; }
+  .site-footer { padding: 24px 32px; }
+}
+
+/* Single column: every block rises when it is reached, as the page does on arrival */
+.scroll-in .arrive { animation: none; }
+.scroll-in .reveal { opacity: 0; }
+.scroll-in .reveal.in { opacity: 1; animation: rise .9s cubic-bezier(.22,1,.36,1) both; }
+body.has-intro .reveal.in { animation-play-state: paused; }
+@media print {
+  .scroll-in .reveal { opacity: 1; animation: none; }
+}
+
+/* Collection: one full-screen scene per piece, with the piece in front of its name */
+.vetrina .hero { z-index: 0; }
+.vetrina #hero { overflow: visible; }
+.vetrina.pulling #hero { z-index: 60; }
+.vetrina #hero h2 { transition: opacity .6s ease .45s, transform .9s cubic-bezier(.22,1,.36,1) .35s; }
+.vetrina.pulling .hero:not(#hero) { opacity: 0; transition: opacity .5s ease .25s; }
+.vetrina.pulling { overflow-x: clip; }
+.hero picture { display: contents; }
+#collezione { scroll-margin-top: 80px; }
+.site-header .nav-link { padding: 12px 0; margin: -12px 0; }
+
+/* Add to cart */
+.buy { display: flex; flex-direction: column; gap: 16px; }
+.add { overflow: hidden; display: grid; place-items: center; }
+.add span { grid-area: 1 / 1; display: flex; align-items: center; gap: 8px; transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .5s; }
+.add svg { width: 20px; height: 20px; }
+.add .on, .add.done .off { opacity: 0; }
+.add .on { transform: translateY(28px); }
+.add.done .on { opacity: 1; transform: none; }
+.add.done .off { transform: translateY(-28px); }
+
+/* Cart */
+.cart { display: flex; flex-direction: column; gap: 48px; padding: 64px 24px 96px; }
+.cart-head { display: flex; flex-direction: column; gap: 12px; }
+.cart-head h1 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.1; }
+.empty { font-size: 15px; color: var(--muted); margin-bottom: 24px; }
+.cart-body { display: flex; flex-direction: column; gap: 48px; }
+.cart-items { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.cart-item { display: flex; align-items: center; gap: 24px; }
+.thumb { flex-shrink: 0; width: 120px; height: 120px; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.cart-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.cart-name { display: flex; justify-content: space-between; gap: 16px; font-size: 20px; font-weight: 600; }
+.cart-name p:last-child { flex-shrink: 0; }
+.cart-note { font-size: 14px; line-height: 1.4; color: var(--muted); }
+.cart-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.qty { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; }
+.qty span { min-width: 20px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.qty button { width: 40px; height: 36px; border: 0; background: none; font: inherit; font-size: 16px; color: var(--muted); cursor: pointer; }
+.remove { border: 0; background: none; padding: 8px 0; font: inherit; font-size: 13px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.summary { display: flex; flex-direction: column; gap: 20px; padding: 32px; border: 1px solid var(--line); border-radius: 12px; }
+.summary h2 { font-size: 18px; font-weight: 600; }
+.sum { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+.sum span:first-child { color: var(--muted); }
+.sum .free { color: var(--blue); }
+.sum.grand span:first-child { font-size: 18px; font-weight: 600; color: var(--ink); }
+.sum.grand strong { font-size: 22px; }
+
+.text-page .back { margin-bottom: 32px; }
+.text-page .small { font-size: 13px; }
+
+@media (min-width: 768px) {
+  .cart { padding: 64px 80px 96px; }
+  .cart-head h1 { font-size: 56px; }
+}
+@media (min-width: 1024px) {
+  .cart-body { flex-direction: row; align-items: flex-start; gap: 64px; }
+  .summary { width: 420px; flex-shrink: 0; }
+}
+
+@media (max-width: 767px) {
+  .cart { gap: 32px; padding: 40px 24px 64px; }
+  .cart-item { align-items: flex-start; gap: 16px; }
+  .thumb { width: 96px; height: 96px; }
+  .summary { padding: 24px; }
+  .qty button { width: 44px; height: 44px; }
+  .text-page { padding: 40px 24px 64px; }
+  .text-page h1 { font-size: 40px; }
+  /* the dog fills its frame, whichever way it faces */
+  .dog .gallery .shot:nth-child(n) { aspect-ratio: 1; }
+  .dog .gallery .shot img { object-position: center; transform: scale(1.12); }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  /* each piece fills the screen from side to side; the name is real text, not part of the photo */
+  .vetrina main { overflow-x: clip; }
+  .vetrina .hero { height: min(100svh - 64px, 155vw); }
+  .vetrina .hero .pic img { flex-shrink: 0; position: relative; max-width: none; max-height: none; }
+  .vetrina .lamp h2 { font-size: 31vw; }
+  .vetrina .lamp .pic img { left: 2vw; width: 130vw; }
+  .vetrina .dog h2 { font-size: 21.5vw; z-index: auto; padding: 0; }
+  .vetrina .dog h2 span { position: relative; z-index: 1; }
+  .vetrina .dog h2 span:first-child { top: -19vw; }
+  .vetrina .dog h2 .front { z-index: 3; top: 6vw; }
+  .vetrina .dog .pic img { width: 106vw; }
+  .vetrina .soon h2 { font-size: 23.5vw; padding: 0 0 38vw; }
+  .vetrina .soon .pic { padding-top: 26vw; }
+  .vetrina .soon .pic img { width: 108vw; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .vetrina .hero h2 { font-size: min(14vw, 38vh); }
+  .vetrina .hero .pic img { height: 100%; }
+}
