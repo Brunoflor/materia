@@ -223,3 +223,49 @@ body.has-intro .arrive { animation-play-state: paused; }
 @media (min-width: 1024px) {
   .info { width: 480px; }
 }
+
+/* Phone: the lamp is as imposing as on the desktop, the page is a single column */
+.hero, .back, .site-footer a { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 767px) {
+  .site-header { padding: 18px 24px; }
+  .back { padding: 10px 0; margin: -10px 0; }
+  .site-footer nav a { padding: 10px 0; margin: -10px 0; }
+
+  .intro strong { font-size: 11vw; }
+
+  .product { gap: 32px; padding: 16px 24px 64px; }
+  .gallery { gap: 32px; }
+  /* each frame follows the lamp, without the empty space around it */
+  .gallery .shot { height: auto; min-height: 0; aspect-ratio: 1; }
+  .gallery .shot:nth-child(2) { aspect-ratio: 8 / 5; }
+  .gallery .shot:nth-child(3) { aspect-ratio: 5 / 4; }
+  .gallery .shot img { object-fit: cover; object-position: bottom; }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  /* the pen fills the screen from side to side (the image has empty margins) */
+  .home main { overflow-x: clip; }
+  .home .hero h2 { font-size: 31vw; }
+  .home .hero .pic img { flex-shrink: 0; position: relative; left: 2vw; width: 130vw; max-width: none; }
+}
+
+/* Phone held sideways: photos and details side by side, in the little height there is */
+@media (orientation: landscape) and (max-height: 500px) {
+  .site-header { padding: 12px 32px; }
+  .home .hero h2 { font-size: min(14vw, 38vh); }
+  .home .hero .pic img { height: 100%; }
+  .product { flex-direction: row; gap: 32px; padding: 24px 32px 48px; }
+  .gallery .shot { height: 75vh; min-height: 0; aspect-ratio: auto; }
+  .gallery .shot:nth-child(n) { aspect-ratio: auto; }
+  .gallery .shot img { object-fit: contain; }
+  .info { position: sticky; align-self: flex-start; width: 52%; flex-shrink: 0; }
+  .site-footer { padding: 24px 32px; }
+}
+
+/* Single column: every block rises when it is reached, as the page does on arrival */
+.scroll-in .arrive { animation: none; }
+.scroll-in .reveal { opacity: 0; }
+.scroll-in .reveal.in { opacity: 1; animation: rise .9s cubic-bezier(.22,1,.36,1) both; }
+body.has-intro .reveal.in { animation-play-state: paused; }
+@media print {
+  .scroll-in .reveal { opacity: 1; animation: none; }
+}
